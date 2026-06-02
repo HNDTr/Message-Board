@@ -1,0 +1,16 @@
+<html>
+    <header>
+        <title><%= title %></title>
+    </header>
+    <body>
+        <% messages.forEach(message => { %>
+            <div>
+                <h4><%= message.user %></h4>
+                <h3><%= message.text %></h3>
+                <h5><%= message.added %></h5>
+                <a href="/message/<%= message.id %>">View message</a>
+            </div>
+            <hr>
+        <% }); %>
+    </body>
+</html>
