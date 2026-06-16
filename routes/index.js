@@ -1,6 +1,6 @@
 const {Router} = require('express');
 
-const nextId = 3;
+let nextId = 3;
 
 const indexRouter = Router();
 
