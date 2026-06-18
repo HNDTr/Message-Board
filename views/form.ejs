@@ -1,6 +1,13 @@
 <form method="POST" action="/new">
     <h2>New message form</h2>
-    <label for="name">Name:</label>
+    <% if (locals.errors) { %>
+        <ul>
+            <% errors.forEach(error => { %>
+                <li><%= error.msg %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+    <label for="name">Username:</label>
     <input type="text" id="name" name="name"> 
     <label for="message">Message:</label>
     <input type="text" id="message" name="message">

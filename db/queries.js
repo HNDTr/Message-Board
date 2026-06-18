@@ -7,10 +7,10 @@ async function getAllMessages() {
 
 async function insertMessage(name, message){
     const SQL = `
-    INSERT INTO messages (users, messages) 
-    VALUES ('${name}', '${message}');
+    INSERT INTO messages (users, messages) VALUES ($1, $2)
     `
-    await pool.query(SQL)
+    
+    await pool.query(SQL, [name, message])
 }
 
 async function getMessage(id) {
@@ -19,11 +19,12 @@ async function getMessage(id) {
     WHERE id=${id}
     `
     const { rows } = await pool.query(SQL)
-    return rows
+    return rows[0]
 }
 
 
 module.exports = {
     getAllMessages,
     insertMessage,
+    getMessage
 }

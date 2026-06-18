@@ -5,7 +5,8 @@ const SQL = `
 CREATE TABLE IF NOT EXISTS messages (
     id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     users VARCHAR (255),
-    messages VARCHAR
+    messages VARCHAR,
+    message_date DATE DEFAULT CURRENT_DATE
 );
 
 INSERT INTO messages (users, messages)
